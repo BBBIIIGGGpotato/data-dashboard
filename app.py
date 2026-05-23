@@ -135,10 +135,20 @@ if filter_col and num_cols:
         st.dataframe(detail.describe(), use_container_width=True)
 
         if num_cols:
-            fig, ax = plt.subplots()
+            fig, ax = plt.subplots(figsize=(7, 7))
             pie_data = df[filter_col].value_counts().head(8)
-            ax.pie(pie_data.values, labels=pie_data.index, autopct="%1.1f%%")
-            ax.set_title(f"Distribution by {filter_col}")
+            wedges, texts, autotexts = ax.pie(
+                pie_data.values,
+                labels=pie_data.index,
+                autopct="%1.1f%%",
+                textprops={"fontsize": 11, "color": "black"},
+                pctdistance=0.75,
+                labeldistance=1.1,
+            )
+            for t in autotexts:
+                t.set_fontsize(10)
+                t.set_fontweight("bold")
+            ax.set_title(f"Distribution by {filter_col}", fontsize=14, fontweight="bold")
             st.pyplot(fig)
 
 
